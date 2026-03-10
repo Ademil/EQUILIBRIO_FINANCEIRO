@@ -412,34 +412,36 @@
         let licenca = localStorage.getItem("licenca");
 
         if(!licenca){
-            pedirLicenca();
+            ativar();
         }
 
-        function pedirLicenca(){
+        function ativar(){
 
-        let chave = prompt("Digite sua chave de ativação:");
+            let chave = prompt("Digite sua chave de ativação");
 
-        fetch("https://apavan.com.br/sistema/validar.php?key="+chave)
-        .then(r=>r.text())
-        .then(res=>{
+            let dispositivo = navigator.userAgent;
 
-        if(res.trim()=="VALIDO"){
+            fetch("https://apavan.com.br/sistema/ativar.php?key="+chave+"&device="+dispositivo)
+            .then(r=>r.text())
+            .then(res=>{
 
-        localStorage.setItem("licenca",chave);
+                if(res.trim()=="VALIDO"){
 
-        alert("Licença ativada com sucesso");
+                    localStorage.setItem("licenca",chave);
 
-        location.reload();
+                    alert("Licença ativada com sucesso");
 
-        }else{
+                    location.reload();
 
-        alert("Licença inválida");
+                }else{
 
-        pedirLicenca();
+                    alert("Licença inválida ou usada em outro celular");
 
-        }
+                    ativar();
 
-        });
+                }
+
+            });
 
         }
         // ========== FIM DO CÓDIGO DE LICENÇA ==========
