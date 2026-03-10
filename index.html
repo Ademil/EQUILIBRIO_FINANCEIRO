@@ -411,39 +411,31 @@
         // ========== CÓDIGO DE LICENÇA ADICIONADO ==========
         let licenca = localStorage.getItem("licenca");
 
-        if(!licenca){
-            ativar();
-        }
+if(!licenca){
+    ativar();
+}else{
+    validar(licenca);
+}
 
-        function ativar(){
+function validar(chave){
 
-            let chave = prompt("Digite sua chave de ativação");
+let dispositivo = navigator.userAgent;
 
-            let dispositivo = navigator.userAgent;
+fetch("https://apavan.com.br/sistema/validar.php?key="+chave+"&device="+dispositivo)
+.then(r=>r.text())
+.then(res=>{
 
-            fetch("https://apavan.com.br/sistema/ativar.php?key="+chave+"&device="+dispositivo)
-            .then(r=>r.text())
-            .then(res=>{
+if(res.trim()!="VALIDO"){
 
-                if(res.trim()=="VALIDO"){
+localStorage.removeItem("licenca");
 
-                    localStorage.setItem("licenca",chave);
+ativar();
 
-                    alert("Licença ativada com sucesso");
+}
 
-                    location.reload();
+});
 
-                }else{
-
-                    alert("Licença inválida ou usada em outro celular");
-
-                    ativar();
-
-                }
-
-            });
-
-        }
+}
         // ========== FIM DO CÓDIGO DE LICENÇA ==========
 
         // Função para gerar ID compatível com navegadores antigos
