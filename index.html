@@ -409,31 +409,39 @@
 
     <script>
         // ========== CÓDIGO DE LICENÇA ADICIONADO ==========
-        let licenca = localStorage.getItem("licenca");
+ let licenca = localStorage.getItem("licenca");
 
 if(!licenca){
     ativar();
-}else{
-    validar(licenca);
 }
 
-function validar(chave){
+function ativar(){
 
-let dispositivo = navigator.userAgent;
+    let chave = prompt("Digite sua chave de ativação");
 
-fetch("https://apavan.com.br/sistema/validar.php?key="+chave+"&device="+dispositivo)
-.then(r=>r.text())
-.then(res=>{
+    let dispositivo = navigator.userAgent;
 
-if(res.trim()!="VALIDO"){
+    fetch("https://apavan.com.br/sistema/ativar.php?key="+chave+"&device="+dispositivo)
+    .then(r=>r.text())
+    .then(res=>{
 
-localStorage.removeItem("licenca");
+        if(res.trim()=="VALIDO"){
 
-ativar();
+            localStorage.setItem("licenca",chave);
 
-}
+            alert("Licença ativada com sucesso");
 
-});
+            location.reload();
+
+        }else{
+
+            alert("Licença inválida");
+
+            ativar();
+
+        }
+
+    });
 
 }
         // ========== FIM DO CÓDIGO DE LICENÇA ==========
